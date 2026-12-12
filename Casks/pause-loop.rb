@@ -1,6 +1,6 @@
 cask "pause-loop" do
-  version "1.0.8"
-  sha256 "18d9a08d5c510f039a0beaeabf7cb26adabfa71b265bf5be434e47a128b62c09"
+  version "1.0.9"
+  sha256 "3b1fee6c8be48a847f899201e1030310a3347eaf2403b0b5304eb2c9603e7e0b"
 
   url "https://github.com/LanrenwenStudio/homebrew-apps/releases/download/pause-loop-v#{version}/pause-loop-#{version}.dmg"
   name "PauseLoop"
