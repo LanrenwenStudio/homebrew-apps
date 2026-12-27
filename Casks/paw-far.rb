@@ -7,7 +7,7 @@ cask "paw-far" do
   desc "Tactile eye-rest paw companion for your Mac menu bar"
   homepage "https://pawfar.lanrenwen.com/"
 
-  depends_on macos: ">= :sonoma"
+  depends_on macos: :sonoma
 
   app "PawFar.app"
 
