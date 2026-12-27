@@ -19,6 +19,6 @@ Production builds require explicit user release/deployment authorization.
 npm run build
 ```
 
-## Deploy to Cloudflare Pages
+## Deploy to Cloudflare Workers
 
-Deploy locally through `cf` only after explicit authorization. The installed cf CLI does not support legacy Pages directory upload, so uploading `dist/` to the existing `keylaunch` Pages project is currently blocked. Do not use Wrangler, enable GitHub Actions or migrate the production project automatically.
+After explicit authorization, use the project deploy script: build Astro into `dist/`, then `cd cloudflare && cf deploy` to Worker `keylaunch-site`. The `cloudflare/` cf configuration uses that prebuilt directory; Wrangler is only an internal bundler dependency. Keep `keylaunch.lanrenwen.com` as the official domain, switching its hosting to Workers. The old Pages project stays for rollback only, with no further uploads. Never enable GitHub Actions or report production success without deployment and domain verification.

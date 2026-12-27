@@ -117,7 +117,7 @@ export default function Hero({ t }) {
           <figure className="mascot-figure">
             <img
               src="assets/logo.webp"
-              alt="一只端着咖啡、夹着电脑的橘白猫"
+              alt="烂人文工作室吉祥物：端着热咖啡与 MacBook 的橘白猫"
               width="1254"
               height="1254"
               className="mascot-img"

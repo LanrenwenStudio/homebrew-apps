@@ -38,7 +38,7 @@ export default function Footer({ t }) {
       <div className="colophon-status">
         <span className="footer-badge">
           <span className="footer-badge-dot"></span>
-          <span className="footer-version">v1.3.55</span>
+          <span className="footer-version">v1.3.56</span>
         </span>
       </div>
     </footer>

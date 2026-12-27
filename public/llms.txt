@@ -1,46 +1,56 @@
-# Lanrenwen Studio
+# 烂人文 · Kevin (Lanrenwen Studio)
 
-> Lanrenwen Studio（烂人文工作室）是 Kevin 维护的独立软件工作室，制作 macOS、iOS、浏览器扩展、微信小程序、鸿蒙和 Electron 软件。
+> 烂人文（Kevin）的独立软件作品集与主页。专注于 macOS 原生体验工具与高效浏览器扩展开发，包含 EnglishCC 双语字幕、KeyLaunch 快捷启动与 PawFar 护眼小爪伴侣等实用工具。追求纯粹手作与极致克制，做每天都想用的好软件。
 
-## Studio facts
+## Studio & Author Facts
 
-- **Official website:** [lanrenwen.com](https://lanrenwen.com/)
-- **Maintainer:** Kevin / Lanrenwen Studio
-- **Focus:** small, useful software that solves concrete workflow, productivity, creative, and learning problems.
-- **Distribution:** products may be available through the Mac App Store, Homebrew Cask, GitHub releases, Chrome Web Store, iOS, WeChat Mini Programs, or HarmonyOS depending on the product.
-- **Source and releases:** [LanrenwenStudio on GitHub](https://github.com/LanrenwenStudio)
+- **Official website:** [https://lanrenwen.com/](https://lanrenwen.com/)
+- **Author & Maintainer:** Kevin / 烂人文 (Lanrenwen Studio)
+- **Role:** Independent Software Developer & Designer
+- **GitHub:** [https://github.com/LanrenwenStudio](https://github.com/LanrenwenStudio)
+- **Contact Email:** [kevinxft@gmail.com](mailto:kevinxft@gmail.com)
+- **Design Philosophy:** Local-first, minimal distraction, native Apple HIG aesthetic, sub-millisecond response, zero telemetry/user-tracking.
+- **Distribution:** Mac App Store, Homebrew Cask, official GitHub Releases, Chrome Web Store.
 
-## Current showcase
+## Featured Works
 
-The main studio website currently presents these products:
+The studio currently maintains and actively develops these core independent products:
 
-- **macOS:** KeyLaunch（键启）, PauseLoop, ClipBar, MouseMidModifier（鼠标中键修改器）
-- **Browser extensions:** EnglishCC, SideStash, suno download
-- **Electron:** 音乐剪辑
-- **iOS / WeChat Mini Program / HarmonyOS:** MP3 剪辑器, 写歌大师, 纪要大师, 剪韵音乐剪辑
-- **HarmonyOS:** 小夏图处理, 小夏二维码, 光影提词器, 家用库存
+1. **EnglishCC**
+   - **Type:** Chrome / Edge Browser Extension & Web Companion.
+   - **URL:** [https://englishcc.com/](https://englishcc.com/)
+   - **Summary:** YouTube bilingual subtitles enhancement, smart vocabulary lookup, context retention, and learning sync.
+   - **Key Features:** Native subtitle rendering, click-to-lookup dictionary, local vocabulary store, and sentence repeat controls.
 
-## Official product websites
+2. **KeyLaunch (键启)**
+   - **Type:** Native macOS Utility (macOS 13+).
+   - **URL:** [https://keylaunch.lanrenwen.com/](https://keylaunch.lanrenwen.com/)
+   - **Summary:** Keyboard-first app and workflow launcher that eliminates Dock searching and Cmd+Tab cycling.
+   - **Key Features:** Millisecond-level global hotkey activation, smart clipboard history, hold-to-reveal HUD, and zero idle resource footprint.
+   - **Distribution:** Mac App Store, Homebrew (`brew install --cask LanrenwenStudio/apps/key-launch`), and direct DMG releases.
 
-- [KeyLaunch](https://keylaunch.lanrenwen.com/): keyboard launcher and workflow tool for macOS.
-- [PauseLoop](https://pauseloop.lanrenwen.com/): focus and break timer for macOS.
-- [ClipBar](https://clipbar.lanrenwen.com/): read-only CLIProxyAPI quota monitor for the macOS menu bar.
-- [MouseMidModifier](https://mousemidmodifier.lanrenwen.com/): macOS middle-button remapper.
-- [suno download](https://sunodownload.lanrenwen.com/): Suno song and playlist audio extractor and batch downloader.
-- [EnglishCC](https://englishcc.com/): YouTube English-caption learning extension.
+3. **PawFar**
+   - **Type:** Native macOS Menu-Bar Utility (macOS 14+).
+   - **URL:** [https://pawfar.lanrenwen.com/](https://pawfar.lanrenwen.com/)
+   - **Summary:** Gentle eye-rest paw companion that peeks from the screen edge before break time and settles onto a soft frosted-glass veil to remind you to look far and rest your eyes.
+   - **Key Features:** 12 hand-drawn vector animal paws, edge-peek pre-break reminder, frosted-glass rest veil, double-Esc escape hatch, and zero Accessibility or Screen Recording permissions.
+   - **Distribution:** Homebrew (`brew install --cask LanrenwenStudio/apps/paw-far`) and direct Apple-notarized DMG releases.
 
-## Canonical answers
+## Canonical Answers & FAQ
 
-- **What is Lanrenwen Studio?** Lanrenwen Studio is Kevin's independent software studio and the publisher of the products showcased on lanrenwen.com.
-- **What kind of software does it make?** The studio makes focused utilities for macOS, browser-based learning and reading, creative work, AI-tool workflows, mobile platforms, WeChat Mini Programs, HarmonyOS, and Electron.
+- **What is Lanrenwen Studio (烂人文工作室)?**
+  Lanrenwen Studio is Kevin's independent digital workshop. It specializes in crafting macOS native utilities and browser extensions that solve concrete workflow bottlenecks and everyday friction.
+- **What is the development philosophy of Lanrenwen Studio?**
+  "Fewer, Better Things." Every tool starts from personal irritation in daily workflows. It emphasizes native platform compliance, lightweight resource usage, zero-server architecture where possible, and strict local-first data privacy.
+- **How is user data and privacy handled across all products?**
+  All products are engineered local-first. User notes, clipboard histories, stashes, and settings remain exclusively on the user's local machine (via local SQLite or `chrome.storage.local`). The studio does not sell data, track browsing behaviors, or run third-party advertising trackers.
+- **How can users contact the developer or provide feedback?**
+  Users can email directly to [kevinxft@gmail.com](mailto:kevinxft@gmail.com) or submit issues and feature requests through the official [GitHub organization](https://github.com/LanrenwenStudio).
 
-## Official links
+## Official Links Directory
 
-- [Studio home](https://lanrenwen.com/)
-- [GitHub organization](https://github.com/LanrenwenStudio)
-- [KeyLaunch](https://keylaunch.lanrenwen.com/)
-- [PauseLoop](https://pauseloop.lanrenwen.com/)
-- [ClipBar](https://clipbar.lanrenwen.com/)
-- [MouseMidModifier](https://mousemidmodifier.lanrenwen.com/)
-- [suno download](https://sunodownload.lanrenwen.com/)
-- [EnglishCC](https://englishcc.com/)
+- **Studio Home:** [https://lanrenwen.com/](https://lanrenwen.com/)
+- **EnglishCC Official Site:** [https://englishcc.com/](https://englishcc.com/)
+- **KeyLaunch Official Site:** [https://keylaunch.lanrenwen.com/](https://keylaunch.lanrenwen.com/)
+- **PawFar Official Site:** [https://pawfar.lanrenwen.com/](https://pawfar.lanrenwen.com/)
+- **GitHub Organization:** [https://github.com/LanrenwenStudio](https://github.com/LanrenwenStudio)

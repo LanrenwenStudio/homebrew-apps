@@ -102,4 +102,4 @@
   ```bash
   npm run build # 输出到 dist/
   ```
-- **线上发布**：仅允许获授权后通过本机 `cf` 执行。当前 cf 不支持 legacy Pages 目录上传，因此现有 `keylaunch` Pages 项目的 `dist/` 上传受阻；禁止直接使用 Wrangler、启用 GitHub Actions 或自动迁移线上项目。
+- **线上发布**：仅获授权后本机部署；执行原 build 后 `cd cloudflare && cf deploy` 到 Worker `keylaunch-site`，`assetsDirectory` 指向 `dist/`。唯一入口为 cf，Wrangler 仅为内部 bundler。正式域名保持并切换至 Workers，旧 Pages 暂留回退、不再部署；禁止 Actions，配置完成不等于已上线。

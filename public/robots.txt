@@ -1,9 +1,26 @@
-# OpenAI Search uses this policy to discover Lanrenwen Studio in ChatGPT search results.
+# Allow all major search engines and AI crawlers for optimal discoverability and citations
 User-agent: OAI-SearchBot
 Allow: /
 
-# GPTBot is independent from search visibility; keep the public policy explicit.
 User-agent: GPTBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: CCBot
+Allow: /
+
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: Applebot
 Allow: /
 
 User-agent: *

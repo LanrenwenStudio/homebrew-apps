@@ -1,0 +1,29 @@
+[
+  {
+    "id": "englishcc",
+    "name": "EnglishCC",
+    "category": "Extension / Web",
+    "url": "https://englishcc.com/",
+    "icon": "assets/englishcc-icon.webp",
+    "badgeTagline": "双语字幕 · 单词即查",
+    "descKey": "works.englishcc"
+  },
+  {
+    "id": "keylaunch",
+    "name": "KeyLaunch",
+    "category": "macOS MenuBar",
+    "url": "https://keylaunch.lanrenwen.com",
+    "icon": "assets/keylaunch-icon.webp",
+    "badgeTagline": "macOS 键启 · 秒切应用",
+    "descKey": "works.keylaunch"
+  },
+  {
+    "id": "pawfar",
+    "name": "PawFar",
+    "category": "macOS MenuBar",
+    "url": "https://pawfar.lanrenwen.com/",
+    "icon": "assets/pawfar-icon.webp",
+    "badgeTagline": "macOS 护眼 · 小爪伴侣",
+    "descKey": "works.pawfar"
+  }
+]

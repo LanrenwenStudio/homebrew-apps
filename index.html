@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>烂人文 · Kevin</title>
-  <meta name="description" content="写一点好用的东西。其余时间在喝咖啡。" />
-  <meta name="keywords" content="Lanrenwen Studio, Kevin, 烂人文, 独立开发者" />
-  <meta name="author" content="Kevin / Lanrenwen Studio" />
+  <title>Lanrenwen Studio (烂人文) · Kevin | 精选 macOS 原生应用与高质量浏览器插件作品集</title>
+  <meta name="description" content="烂人文（Kevin）的独立软件工坊与作品集主页。专注于 macOS 原生体验工具与高效浏览器扩展开发，精选包含 EnglishCC 双语字幕、KeyLaunch 快捷启动与 PawFar 护眼小爪伴侣等实用工具。追求纯粹手作与极致克制，做每天都想用的好软件。" />
+  <meta name="keywords" content="Lanrenwen Studio, 烂人文, Kevin, 独立开发者, macOS App, Chrome 扩展, EnglishCC, KeyLaunch, PawFar, 独立开发, Local-first" />
+  <meta name="author" content="Kevin" />
   <meta name="robots" content="index, follow" />
   <meta name="theme-color" content="#225d9d" />
   
@@ -14,46 +14,530 @@
   <link rel="icon" type="image/png" href="favicon.png" />
   <link rel="apple-touch-icon" href="apple-touch-icon.png" />
 
-  <!-- Open Graph / Facebook / WeChat Sharing -->
+  <!-- Open Graph / Social Media Meta -->
   <meta property="og:type" content="website" />
-  <meta property="og:site_name" content="Lanrenwen Studio" />
+  <meta property="og:site_name" content="Lanrenwen Studio (烂人文)" />
   <meta property="og:url" content="https://lanrenwen.com/" />
-  <meta property="og:title" content="烂人文" />
-  <meta property="og:description" content="写一点好用的东西。其余时间在喝咖啡。" />
-  <meta property="og:image" content="https://lanrenwen.com/assets/logo.png" />
+  <meta property="og:title" content="Lanrenwen Studio (烂人文) · Kevin | 精选 macOS 原生应用与高质量浏览器插件作品集" />
+  <meta property="og:description" content="烂人文（Kevin）的独立软件工坊与作品集主页。专注于 macOS 原生体验工具与高效浏览器扩展开发，精选包含 EnglishCC 双语字幕、KeyLaunch 快捷启动与 PawFar 护眼小爪伴侣等实用工具。追求纯粹手作与极致克制，做每天都想用的好软件。" />
+  <meta property="og:image" content="https://lanrenwen.com/assets/og.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Lanrenwen Studio (烂人文) 独立软件工坊精选作品与主页" />
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:url" content="https://lanrenwen.com/" />
-  <meta name="twitter:title" content="烂人文" />
-  <meta name="twitter:description" content="写一点好用的东西。其余时间在喝咖啡。" />
-  <meta name="twitter:image" content="https://lanrenwen.com/assets/logo.png" />
+  <meta name="twitter:title" content="Lanrenwen Studio (烂人文) · Kevin | 精选 macOS 原生应用与高质量浏览器插件作品集" />
+  <meta name="twitter:description" content="烂人文（Kevin）的独立软件工坊与作品集主页。专注于 macOS 原生体验工具与高效浏览器扩展开发，精选包含 EnglishCC 双语字幕、KeyLaunch 快捷启动与 PawFar 护眼小爪伴侣等实用工具。追求纯粹手作与极致克制，做每天都想用的好软件。" />
+  <meta name="twitter:image" content="https://lanrenwen.com/assets/og.png" />
+  <meta name="twitter:image:alt" content="Lanrenwen Studio (烂人文) 独立软件工坊精选作品与主页" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Noto+Serif+SC:wght@500;600;700;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  <!-- Schema.org JSON-LD Structured Data for Search Engines -->
+  
+  <!-- Comprehensive Schema.org JSON-LD Graph for Search Engines & AI Crawlers -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "Person",
-    "name": "Kevin",
-    "alternateName": "Lanrenwen",
-    "url": "https://lanrenwen.com",
-    "image": "https://lanrenwen.com/assets/logo.png",
-    "jobTitle": "Indie Developer",
-    "worksFor": {
-      "@type": "Organization",
-      "name": "Lanrenwen Studio"
-    },
-    "sameAs": [
-      "https://github.com/LanrenwenStudio"
+    "@graph": [
+      {
+        "@type": "Person",
+        "@id": "https://lanrenwen.com/#person",
+        "name": "Kevin",
+        "alternateName": "烂人文 (Lanrenwen)",
+        "url": "https://lanrenwen.com/",
+        "image": "https://lanrenwen.com/assets/logo.png",
+        "jobTitle": "Independent Software Developer & Designer",
+        "email": "mailto:kevinxft@gmail.com",
+        "description": "独立软件开发者与设计师。专注于 macOS 原生体验与高品质浏览器扩展开发，践行 Local-first（本地优先）与零用户追踪原则。",
+        "sameAs": [
+          "https://github.com/LanrenwenStudio",
+          "https://github.com/kevinxft"
+        ],
+        "knowsAbout": [
+          "macOS Application Engineering",
+          "Swift & SwiftUI Architecture",
+          "TypeScript & React Ecosystem",
+          "Chromium Extension Architecture",
+          "W3C Text Fragments Standard",
+          "Apple Human Interface Guidelines",
+          "Local-First Software Architecture"
+        ]
+      },
+      {
+        "@type": "Organization",
+        "@id": "https://lanrenwen.com/#organization",
+        "name": "Lanrenwen Studio (烂人文)",
+        "alternateName": "烂人文工作室",
+        "url": "https://lanrenwen.com/",
+        "logo": "https://lanrenwen.com/assets/logo.png",
+        "founder": {
+          "@id": "https://lanrenwen.com/#person"
+        },
+        "sameAs": [
+          "https://github.com/LanrenwenStudio"
+        ]
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://lanrenwen.com/#website",
+        "url": "https://lanrenwen.com/",
+        "name": "Lanrenwen Studio (烂人文)",
+        "description": "烂人文（Kevin）的独立软件作品集与主页。专注于 macOS 原生体验工具与高效浏览器扩展开发。",
+        "inLanguage": ["zh-CN", "en"],
+        "datePublished": "2026-07-26T00:00:00Z",
+        "dateModified": "2026-10-07T00:00:00Z",
+        "publisher": {
+          "@id": "https://lanrenwen.com/#organization"
+        },
+        "author": {
+          "@id": "https://lanrenwen.com/#person"
+        }
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://lanrenwen.com/#webpage",
+        "url": "https://lanrenwen.com/",
+        "name": "Lanrenwen Studio (烂人文) · Kevin | 精选 macOS 原生应用与高质量浏览器插件作品集",
+        "description": "烂人文（Kevin）的独立软件工坊与作品集主页。专注于 macOS 原生体验工具与高效浏览器扩展开发，精选包含 EnglishCC 双语字幕、KeyLaunch 快捷启动与 PawFar 护眼小爪伴侣等实用工具。",
+        "isPartOf": {
+          "@id": "https://lanrenwen.com/#website"
+        },
+        "datePublished": "2026-07-26T00:00:00Z",
+        "dateModified": "2026-10-07T00:00:00Z",
+        "author": {
+          "@id": "https://lanrenwen.com/#person"
+        },
+        "publisher": {
+          "@id": "https://lanrenwen.com/#organization"
+        }
+      },
+      {
+        "@type": "ItemList",
+        "@id": "https://lanrenwen.com/#showcase",
+        "name": "精选独立软件与实用工具",
+        "description": "烂人文工作室核心作品清单，包含 macOS 原生工具与高实用度浏览器扩展。",
+        "numberOfItems": 3,
+        "author": {
+          "@id": "https://lanrenwen.com/#person"
+        },
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "item": {
+              "@type": "SoftwareApplication",
+              "name": "EnglishCC",
+              "url": "https://englishcc.com/",
+              "applicationCategory": "EducationalApplication",
+              "operatingSystem": "Chrome, Microsoft Edge, Chromium",
+              "description": "专为视频学习者打造的双语字幕增强扩展，支持划词即查、生词本沉淀与复读心流。",
+              "offers": {
+                "@type": "Offer",
+                "price": "0",
+                "priceCurrency": "USD"
+              },
+              "author": {
+                "@id": "https://lanrenwen.com/#person"
+              },
+              "publisher": {
+                "@id": "https://lanrenwen.com/#organization"
+              }
+            }
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "item": {
+              "@type": "SoftwareApplication",
+              "name": "KeyLaunch",
+              "url": "https://keylaunch.lanrenwen.com/",
+              "applicationCategory": "UtilitiesApplication",
+              "operatingSystem": "macOS 13+",
+              "description": "原生 macOS 快捷唤起与工作流增强工具。全局热键毫秒直达应用，告别 Dock 与 Cmd+Tab 轮询。",
+              "offers": {
+                "@type": "Offer",
+                "price": "0",
+                "priceCurrency": "USD"
+              },
+              "author": {
+                "@id": "https://lanrenwen.com/#person"
+              },
+              "publisher": {
+                "@id": "https://lanrenwen.com/#organization"
+              }
+            }
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "item": {
+              "@type": "SoftwareApplication",
+              "name": "PawFar",
+              "url": "https://pawfar.lanrenwen.com/",
+              "applicationCategory": "HealthApplication",
+              "operatingSystem": "macOS 14+",
+              "description": "轻巧的 macOS 菜单栏护眼拍屏小爪伴侣，到点前边缘探头预告，休息时柔和磨砂护眼，连按两次 Esc 随时跳过。",
+              "offers": {
+                "@type": "Offer",
+                "price": "0",
+                "priceCurrency": "USD"
+              },
+              "author": {
+                "@id": "https://lanrenwen.com/#person"
+              },
+              "publisher": {
+                "@id": "https://lanrenwen.com/#organization"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://lanrenwen.com/#faq",
+        "author": {
+          "@id": "https://lanrenwen.com/#person"
+        },
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "什么是烂人文工坊 (What is Lanrenwen Studio)?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "烂人文工坊是由独立开发者 Kevin 创立的个人数字软件工坊。专注深耕 macOS 原生软件和高实用价值浏览器插件，追求极简、克制、耐用与高信噪比的工具体验。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "为什么所有软件都坚持 Local-First 本地优先架构 (Why Local-First Architecture)?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "我们坚信个人数据的所有权属于用户。Local-first 本地优先架构意味着所有剪贴板历史、生词库与收藏记录均保存在本地沙盒，无需中心云数据库，不设强制注册，杜绝第三方数据泄露与隐私侵犯风险。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "如何安装与更新工作室旗下的所有应用 (How to Install and Update Applications)?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "macOS 应用支持通过 Mac App Store、Homebrew Cask（brew install --cask LanrenwenStudio/apps/<app>）或 GitHub Releases 官方公证 DMG 下载；浏览器扩展则可在 Chrome Web Store 免费安装并自动更新。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "如何联系开发者反馈问题或探讨合作 (How to Contact Developer for Collaboration)?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "您可以通过官方反馈邮箱 kevinxft@gmail.com 与开发者取得联系，也可以直接在 GitHub 组织主页 (https://github.com/LanrenwenStudio) 提交 Issue 反馈与代码交流。"
+            }
+          }
+        ]
+      }
     ]
   }
   </script>
 </head>
 <body>
-  <div id="root"></div>
+  <div id="root">
+    <!-- Server-rendered semantic fallback for non-JS web crawlers, AI search agents, and SEO bots -->
+    <div class="sheet">
+      <header class="topbar">
+        <a href="#stage" class="mark">
+          <span class="mark-text">烂人文</span>
+        </a>
+        <nav class="links" aria-label="Site Navigation">
+          <a href="#about" class="nav-link">关于工坊 (About)</a>
+          <a href="#works" class="nav-link">精选作品 (Works)</a>
+          <a href="#faq" class="nav-link">常见问题 (FAQ)</a>
+          <a href="#contact" class="nav-link">联系方式 (Contact)</a>
+          <a href="https://github.com/LanrenwenStudio" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+          <a href="/llms.txt" target="_blank" rel="noopener noreferrer">llms.txt</a>
+        </nav>
+      </header>
+
+      <main class="main-content">
+        <section id="stage" class="stage">
+          <div class="stage-copy">
+            <div class="kicker-group">
+              <span class="status-badge">独立创作与构建</span>
+              <span class="kicker-name">Kevin · 烂人文</span>
+            </div>
+            <h1 class="display-title">
+              <span class="title-text">烂人文</span>
+            </h1>
+            <div class="line-wrapper">
+              <p class="line-item">写一点好用的东西。</p>
+              <p class="line-item">其余时间在喝咖啡。</p>
+            </div>
+            <p class="note-text">
+              <span>几件日常在用的软件与工具。</span>
+            </p>
+            <div class="byline" itemprop="author" itemscope itemtype="https://schema.org/Person">
+              <span>Author &amp; Maintainer: </span>
+              <a href="https://github.com/kevinxft" itemprop="url" target="_blank" rel="noopener noreferrer"><strong itemprop="name">Kevin</strong></a>
+              <span> (Lanrenwen) · Independent Software Engineer &amp; Designer</span>
+            </div>
+            <p class="freshness-meta">
+              <span>First Published: </span><time itemprop="datePublished" datetime="2026-07-26">July 26, 2026</time>
+              <span> · Last Modified: </span><time itemprop="dateModified" datetime="2026-10-07">October 7, 2026</time>
+            </p>
+          </div>
+          <div class="stage-visual">
+            <figure class="mascot-figure">
+              <img
+                src="assets/logo.webp"
+                alt="烂人文工作室吉祥物：端着热咖啡与 MacBook 的橘白猫"
+                width="1254"
+                height="1254"
+                class="mascot-img"
+              />
+            </figure>
+          </div>
+        </section>
+
+        <!-- Section 1: Works Shelf (H2 & H3 Hierarchy with Semantic Cards) -->
+        <section id="works" class="works-shelf" aria-label="作品">
+          <div class="works-shelf-header">
+            <h2 class="works-shelf-title">精选独立软件与实用工具 (Featured Independent Works)</h2>
+            <span class="works-shelf-count">03 / 作品</span>
+          </div>
+          <div class="works-grid">
+            <article class="work-card">
+              <div class="card-inner">
+                <div class="card-header">
+                  <img
+                    src="assets/englishcc-icon.webp"
+                    alt="EnglishCC - 看视频学英语。"
+                    width="44"
+                    height="44"
+                    class="card-app-icon"
+                  />
+                  <div class="card-meta">
+                    <span class="card-index">01</span>
+                    <span class="card-category">Extension / Web</span>
+                  </div>
+                </div>
+                <div class="card-body">
+                  <h3 class="card-name">EnglishCC</h3>
+                  <p class="card-desc">看视频学英语。双语字幕增强与即时生词整理。</p>
+                  <p class="card-subtext">YouTube Bilingual Captions, instant dictionary lookup, and contextual vocabulary retention.</p>
+                  <a href="https://englishcc.com/" target="_blank" rel="noopener noreferrer">访问官网 (Visit EnglishCC) ↗</a>
+                </div>
+              </div>
+            </article>
+
+            <article class="work-card">
+              <div class="card-inner">
+                <div class="card-header">
+                  <img
+                    src="assets/keylaunch-icon.webp"
+                    alt="KeyLaunch - 键盘唤起，少点鼠标。"
+                    width="44"
+                    height="44"
+                    class="card-app-icon"
+                  />
+                  <div class="card-meta">
+                    <span class="card-index">02</span>
+                    <span class="card-category">macOS MenuBar</span>
+                  </div>
+                </div>
+                <div class="card-body">
+                  <h3 class="card-name">KeyLaunch</h3>
+                  <p class="card-desc">键盘唤起，少点鼠标。全局热键毫秒级直达应用与设置。</p>
+                  <p class="card-subtext">Native macOS launcher, keyboard-first switcher, and clipboard action runner.</p>
+                  <a href="https://keylaunch.lanrenwen.com/" target="_blank" rel="noopener noreferrer">访问官网 (Visit KeyLaunch) ↗</a>
+                </div>
+              </div>
+            </article>
+
+            <article class="work-card">
+              <div class="card-inner">
+                <div class="card-header">
+                  <img
+                    src="assets/pawfar-icon.webp"
+                    alt="PawFar - 小爪贴屏，歇会儿眼睛。"
+                    width="44"
+                    height="44"
+                    class="card-app-icon"
+                  />
+                  <div class="card-meta">
+                    <span class="card-index">03</span>
+                    <span class="card-category">macOS MenuBar</span>
+                  </div>
+                </div>
+                <div class="card-body">
+                  <h3 class="card-name">PawFar</h3>
+                  <p class="card-desc">小爪贴屏，歇会儿眼睛。12 款手绘动物小爪陪你望向远处放松双眼。</p>
+                  <p class="card-subtext">Gentle native macOS menu-bar eye-rest paw companion with frosted-glass breaks.</p>
+                  <a href="https://pawfar.lanrenwen.com/" target="_blank" rel="noopener noreferrer">访问官网 (Visit PawFar) ↗</a>
+                </div>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- Section 2: Technical Specifications & Data Matrix (Lists & Tables) -->
+        <section class="matrix-section" aria-label="产品规格对比">
+          <h2>产品规格与技术架构矩阵 (Software Matrix &amp; Technical Specifications)</h2>
+          <p>
+            Lanrenwen Studio benchmarks all products against strict local-first engineering principles, native platform APIs, and zero-telemetry standards.
+          </p>
+          <table border="1" cellpadding="8" cellspacing="0" class="data-table">
+            <thead>
+              <tr>
+                <th>应用名称 (Product)</th>
+                <th>支持平台 (Platform)</th>
+                <th>技术栈 (Tech Stack)</th>
+                <th>数据存储 (Data Store)</th>
+                <th>分发渠道 (Distribution Channels)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>EnglishCC</strong></td>
+                <td>Chrome, Edge, Chromium</td>
+                <td>TypeScript, React, WXT, WebExtensions</td>
+                <td>Local Storage (100% On-Device)</td>
+                <td>Chrome Web Store, Web Portal</td>
+              </tr>
+              <tr>
+                <td><strong>KeyLaunch</strong></td>
+                <td>macOS 13+ (Ventura, Sonoma, Sequoia)</td>
+                <td>Swift 6.0, SwiftUI, CoreGraphics</td>
+                <td>Local Sandbox Preferences</td>
+                <td>Mac App Store, Homebrew Cask, GitHub Releases</td>
+              </tr>
+              <tr>
+                <td><strong>PawFar</strong></td>
+                <td>macOS 14+ (Sonoma, Sequoia)</td>
+                <td>Swift 6.0, SwiftUI, AppKit</td>
+                <td>Local Sandbox Preferences</td>
+                <td>Homebrew Cask, Direct Notarized DMG</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <ul class="stats-list">
+            <li><strong>3 Core Products:</strong> Production-ready tools deployed across macOS and modern web browsers.</li>
+            <li><strong>100% Local-First:</strong> All clipboard logs, notes, and user data remain on the user's physical device.</li>
+            <li><strong>0 Telemetry Trackers:</strong> No advertising analytics, tracking pixels, or third-party cookies.</li>
+            <li><strong>Sub-Millisecond Launch:</strong> Optimized binary size under 15MB with minimal CPU and memory footprint.</li>
+          </ul>
+        </section>
+
+        <!-- Section 3: About & Craft Philosophy with Authoritative Citations -->
+        <section id="about" class="studio-profile-content" aria-label="工坊背景与设计哲学">
+          <h2>工坊背景与设计哲学 (About Lanrenwen Studio &amp; Craft Philosophy)</h2>
+          <p>
+            Lanrenwen Studio (烂人文工作室) is an independent software workshop founded and operated by Kevin, a product engineer and designer dedicated to handcrafted software. The workshop focuses on deep specialization in native macOS applications and high-utility Chromium browser extensions. We deliberately reject bloated commercial subscriptions, intrusive analytics trackers, and artificial complexity.
+          </p>
+          <p>
+            Our interface design philosophy adheres strictly to the official human interface standards established by Apple:
+          </p>
+
+          <blockquote cite="https://developer.apple.com/design/human-interface-guidelines/">
+            <p>"Design with clarity, deference, and depth to create intuitive, focused, and delightful user experiences."</p>
+            <cite>— Quoted from <a href="https://developer.apple.com/design/human-interface-guidelines/" target="_blank" rel="noopener noreferrer">Apple Human Interface Guidelines</a></cite>
+          </blockquote>
+
+          <p>
+            For browser extensions, our architecture embraces modern browser standards such as the W3C Scroll-to-Text Fragment specification, allowing seamless citation and frictionless deep linking:
+          </p>
+
+          <blockquote cite="https://www.w3.org/TR/scroll-to-text-fragment/">
+            <p>"The text directive provides a mechanism for web authors and users to create deep links to specific, arbitrary text on a web page without relying on author-defined anchors."</p>
+            <cite>— Specified by <a href="https://www.w3.org/TR/scroll-to-text-fragment/" target="_blank" rel="noopener noreferrer">W3C Web Incubator Community Group</a></cite>
+          </blockquote>
+        </section>
+
+        <!-- Section 4: Question-Style Headings FAQ -->
+        <section id="faq" class="faq-section" aria-label="常见问题解答">
+          <h2>常见问题解答 (Frequently Asked Questions)</h2>
+          
+          <article class="faq-item">
+            <h3>什么是烂人文工坊 (What is Lanrenwen Studio)?</h3>
+            <p>
+              烂人文工坊是由独立开发者 Kevin 创立的个人数字软件工坊。专注深耕 macOS 原生软件和高实用价值浏览器插件，追求极简、克制、耐用与高信噪比的工具体验。
+            </p>
+            <p>
+              Lanrenwen Studio is a solo software lab creating small, robust, and delightful utilities that solve concrete everyday friction points.
+            </p>
+          </article>
+
+          <article class="faq-item">
+            <h3>为什么所有软件都坚持 Local-First 本地优先架构 (Why Local-First Architecture)?</h3>
+            <p>
+              我们坚信个人数据的所有权属于用户。Local-first 本地优先架构意味着所有剪贴板历史、生词库与收藏记录均保存在本地沙盒，无需中心云数据库，不设强制注册，杜绝第三方数据泄露与隐私侵犯风险。
+            </p>
+            <p>
+              By keeping data stored locally on your device, our apps remain lightning fast, fully functional offline, and inherently private.
+            </p>
+          </article>
+
+          <article class="faq-item">
+            <h3>如何安装与更新工作室旗下的所有应用 (How to Install and Update Applications)?</h3>
+            <p>
+              macOS 应用支持通过 Mac App Store、Homebrew Cask（<code>brew install --cask LanrenwenStudio/apps/&lt;app&gt;</code>）或 GitHub Releases 官方公证 DMG 下载；浏览器扩展则可在 Chrome Web Store 免费安装并自动更新。
+            </p>
+            <p>
+              All macOS releases are signed with an official Apple Developer ID and notarized by Apple's notary service for verified security.
+            </p>
+          </article>
+
+          <article class="faq-item">
+            <h3>如何联系开发者反馈问题或探讨合作 (How to Contact Developer for Collaboration)?</h3>
+            <p>
+              您可以通过官方反馈邮箱 <a href="mailto:kevinxft@gmail.com">kevinxft@gmail.com</a> 与开发者取得联系，也可以直接在 GitHub 组织主页 (<a href="https://github.com/LanrenwenStudio" target="_blank" rel="noopener noreferrer">https://github.com/LanrenwenStudio</a>) 提交 Issue 反馈与代码交流。
+            </p>
+          </article>
+        </section>
+
+        <!-- Section 5: Contact & Legal Policies -->
+        <section id="contact" class="contact-section" aria-label="联系与隐私条款">
+          <h2>数据隐私与联系方式 (Data Privacy &amp; Contact Information)</h2>
+          <p>
+            We believe in radical transparency. Review our legal commitments and feel free to reach out directly to the author:
+          </p>
+          <ul>
+            <li><strong>Official Privacy Policy:</strong> <a href="/privacy.html" target="_blank" rel="noopener noreferrer">查看隐私政策 (Privacy Policy)</a></li>
+            <li><strong>Terms of Service:</strong> <a href="/terms.html" target="_blank" rel="noopener noreferrer">查看用户服务条款 (Terms of Service)</a></li>
+            <li><strong>Direct Developer Inquiries:</strong> <a href="mailto:kevinxft@gmail.com">kevinxft@gmail.com</a></li>
+            <li><strong>Open Source &amp; Releases:</strong> <a href="https://github.com/LanrenwenStudio" target="_blank" rel="noopener noreferrer">LanrenwenStudio on GitHub</a></li>
+          </ul>
+        </section>
+      </main>
+
+      <footer class="colophon">
+        <div class="colophon-meta">
+          <span class="colophon-author">© 2026 Kevin · 独立软件</span>
+          <span class="colophon-dot colophon-craft-dot" aria-hidden="true">·</span>
+          <span class="colophon-craft">Handcrafted with care</span>
+        </div>
+
+        <nav class="colophon-links" aria-label="Footer Navigation">
+          <a href="#about" class="colophon-link">关于 (About)</a>
+          <span class="colophon-dot" aria-hidden="true">·</span>
+          <a href="#contact" class="colophon-link">联系 (Contact)</a>
+          <span class="colophon-dot" aria-hidden="true">·</span>
+          <a href="/privacy.html" target="_blank" rel="noopener noreferrer" class="colophon-link">隐私政策 (Privacy)</a>
+          <span class="colophon-dot" aria-hidden="true">·</span>
+          <a href="/terms.html" target="_blank" rel="noopener noreferrer" class="colophon-link">条款 (Terms)</a>
+          <span class="colophon-dot" aria-hidden="true">·</span>
+          <a href="/llms.txt" target="_blank" rel="noopener noreferrer" class="colophon-link colophon-link-mono">llms.txt</a>
+        </nav>
+
+        <div class="colophon-status">
+          <span class="footer-badge">
+            <span class="footer-badge-dot"></span>
+            <span class="footer-version">v1.3.56</span>
+          </span>
+        </div>
+      </footer>
+    </div>
+  </div>
   <script type="module" src="/src/main.jsx"></script>
 </body>
 </html>

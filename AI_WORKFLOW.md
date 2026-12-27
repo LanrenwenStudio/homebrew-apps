@@ -27,5 +27,5 @@ Do not run `git add`, `git commit`, or `git push` unless the user explicitly ask
 - Commit and push only with their respective explicit user authorization; neither authorizes a production build or deployment.
 - All builds, packaging and releases run locally. GitHub stores source and Release assets only; never trigger, rerun or re-enable GitHub Actions.
 - Local production builds, uploads and deployment require explicit release/deployment authorization. Use `gh release` locally for authorized Release asset uploads.
-- Cloudflare operations use `cf` only. Its current legacy Pages directory-upload limitation blocks Pages uploads; do not fall back to Wrangler or automatically migrate production projects.
+- Cloudflare operations use project-local `cf` only; Wrangler is an internal bundler dependency, not a CLI fallback. Authorized static hosting migration uses each site's `cloudflare/` configuration and original build followed by `cd cloudflare && cf deploy`. Official domains move to Workers unchanged; old Pages remain for rollback and are not redeployed. Configuration completion is not deployment success.
 - A local commit, source push, Release upload and website deployment are distinct operations; report only those actually performed.

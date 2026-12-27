@@ -1,44 +1,14 @@
 import React, { useRef } from 'react';
 import { sound } from '../utils/sound';
 
-const WORKS = [
-  {
-    id: 'englishcc',
-    num: '01',
-    name: 'EnglishCC',
-    category: 'Extension / Web',
-    href: 'https://englishcc.com/',
-    icon: 'assets/englishcc-icon.webp',
-    lineKey: 'works.englishcc',
-  },
-  {
-    id: 'keylaunch',
-    num: '02',
-    name: 'KeyLaunch',
-    category: 'macOS MenuBar',
-    href: 'https://keylaunch.lanrenwen.com',
-    icon: 'assets/keylaunch-icon.webp',
-    lineKey: 'works.keylaunch',
-  },
-  {
-    id: 'pauseloop',
-    num: '03',
-    name: 'PauseLoop',
-    category: 'macOS Utility',
-    href: 'https://pauseloop.lanrenwen.com',
-    icon: 'assets/pauseloop-icon.webp',
-    lineKey: 'works.pauseloop',
-  },
-  {
-    id: 'xtoeagle',
-    num: '04',
-    name: 'X to Eagle',
-    category: 'Chrome Extension',
-    href: 'https://xtoeagle.lanrenwen.com/',
-    icon: 'assets/x-to-eagle-icon.webp',
-    lineKey: 'works.xtoeagle',
-  },
-];
+import rawWorks from '../data/works.json';
+
+const WORKS = rawWorks.map((item, idx) => ({
+  ...item,
+  num: String(idx + 1).padStart(2, '0'),
+  href: item.url,
+  lineKey: item.descKey,
+}));
 
 export default function Works({ t }) {
   const containerRef = useRef(null);
@@ -54,6 +24,13 @@ export default function Works({ t }) {
 
   return (
     <section className="works-shelf" aria-label={t('works.label')}>
+      <div className="works-shelf-header">
+        <h2 className="works-shelf-title">
+          <span className="shelf-title-dot" aria-hidden="true" />
+          <span>{t('works.heading')}</span>
+        </h2>
+        <span className="works-shelf-count">{`0${WORKS.length} / ${t('works.label')}`}</span>
+      </div>
       <div className="works-grid" ref={containerRef}>
         {WORKS.map((work) => (
           <a
@@ -73,7 +50,7 @@ export default function Works({ t }) {
                 <div className="icon-wrapper">
                   <img
                     src={work.icon}
-                    alt=""
+                    alt={`${work.name} - ${t(work.lineKey)}`}
                     width="44"
                     height="44"
                     loading="lazy"
@@ -89,7 +66,7 @@ export default function Works({ t }) {
 
               <div className="card-body">
                 <div className="card-title-row">
-                  <strong className="card-name">{work.name}</strong>
+                  <h3 className="card-name">{work.name}</h3>
                   <span className="card-arrow-pill" aria-hidden="true">
                     <svg
                       width="12"

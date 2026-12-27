@@ -9,8 +9,12 @@ const SITE_ASSETS = [
   'avatar.webp',
   'keylaunch-icon.webp',
   'englishcc-icon.webp',
-  'pauseloop-icon.webp',
+  'pawfar-icon.webp',
   'x-to-eagle-icon.webp',
+  'send-to-eagle-icon.webp',
+  'og.png',
+  'og.webp',
+  'og.jpg',
 ];
 
 function copyStaticAssets() {

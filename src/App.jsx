@@ -21,7 +21,11 @@ export default function App() {
   useEffect(() => {
     localStorage.setItem('kevoralabs_lang', lang);
     document.documentElement.lang = lang === 'en' ? 'en' : 'zh-Hans';
-    document.title = TRANSLATIONS[lang]?.['meta.title'] || '烂人文';
+    document.title = TRANSLATIONS[lang]?.['meta.title'] || TRANSLATIONS['zh-Hans']['meta.title'];
+    const descEl = document.querySelector('meta[name="description"]');
+    if (descEl) {
+      descEl.setAttribute('content', TRANSLATIONS[lang]?.['meta.desc'] || TRANSLATIONS['zh-Hans']['meta.desc']);
+    }
   }, [lang]);
 
   // Ambient mouse aura effect
