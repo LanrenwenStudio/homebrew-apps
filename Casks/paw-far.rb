@@ -1,6 +1,6 @@
 cask "paw-far" do
-  version "0.3.1"
-  sha256 "ecfda447d3f0415d0311949c6a7d8bd97524ac82c1c835eb9df7296fff7c58da"
+  version "0.4.1"
+  sha256 "ef6e9d8cafc1f8a2bea3b77d400cce5a038eae406d2bf076a520f31dbdc6fa73"
 
   url "https://github.com/LanrenwenStudio/homebrew-apps/releases/download/paw-far-v#{version}/paw-far-#{version}.dmg"
   name "PawFar"
