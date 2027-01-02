@@ -1,0 +1,420 @@
+---
+import '../styles/global.css';
+import {
+  APP_STORE_URL,
+  APP_VERSION,
+  DMG_URL,
+  RELEASES_URL,
+  SITE_ORIGIN,
+  canonicalUrl,
+} from '../data/site.js';
+import { SEO_LINKS } from '../data/seoPages.js';
+
+interface BreadcrumbItem {
+  name: string;
+  path: string;
+}
+
+interface FaqItem {
+  q: string;
+  a: string;
+}
+
+interface CompareRow {
+  feature: string;
+  keylaunch: string;
+  other: string;
+}
+
+interface SectionBlock {
+  heading: string;
+  paragraphs: string[];
+  bullets?: string[];
+  callout?: { title: string; body: string };
+}
+
+interface Props {
+  path: string;
+  title: string;
+  description: string;
+  eyebrow: string;
+  h1: string;
+  subtitle: string;
+  intro: string;
+  breadcrumbs: BreadcrumbItem[];
+  quickPoints: { label: string; value: string }[];
+  comparison?: {
+    heading: string;
+    lede: string;
+    otherLabel: string;
+    rows: CompareRow[];
+  };
+  sections: SectionBlock[];
+  faqs: FaqItem[];
+  ctaHeading: string;
+  ctaBody: string;
+  relatedPaths: string[];
+  articleType?: 'WebPage' | 'TechArticle';
+  howToSteps?: { name: string; text: string }[];
+}
+
+const {
+  path,
+  title,
+  description,
+  eyebrow,
+  h1,
+  subtitle,
+  intro,
+  breadcrumbs,
+  quickPoints,
+  comparison,
+  sections,
+  faqs,
+  ctaHeading,
+  ctaBody,
+  relatedPaths,
+  articleType = 'WebPage',
+  howToSteps,
+} = Astro.props;
+
+const pageCanonical = canonicalUrl(path);
+const ogImageUrl = new URL('/og-image-en.png', SITE_ORIGIN).toString();
+const relatedLinks = SEO_LINKS.filter((item) => relatedPaths.includes(item.path));
+
+const breadcrumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: breadcrumbs.map((item, idx) => ({
+    '@type': 'ListItem',
+    position: idx + 1,
+    name: item.name,
+    item: canonicalUrl(item.path),
+  })),
+};
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((item) => ({
+    '@type': 'Question',
+    name: item.q,
+    acceptedAnswer: {
+      '@type': 'Answer',
+      text: item.a,
+    },
+  })),
+};
+
+const pageSchema =
+  articleType === 'TechArticle'
+    ? {
+        '@context': 'https://schema.org',
+        '@type': 'TechArticle',
+        headline: h1,
+        description,
+        url: pageCanonical,
+        image: ogImageUrl,
+        datePublished: '2027-01-02',
+        dateModified: '2027-01-02',
+        author: {
+          '@type': 'Organization',
+          name: 'Lanrenwen Studio',
+          url: 'https://lanrenwen.com',
+        },
+        publisher: {
+          '@type': 'Organization',
+          name: 'Lanrenwen Studio',
+          url: 'https://lanrenwen.com',
+        },
+      }
+    : {
+        '@context': 'https://schema.org',
+        '@type': 'SoftwareApplication',
+        name: 'KeyLaunch',
+        operatingSystem: 'macOS 13.0+',
+        applicationCategory: 'UtilitiesApplication',
+        softwareVersion: APP_VERSION,
+        url: canonicalUrl('/en/'),
+        downloadUrl: DMG_URL,
+        image: ogImageUrl,
+        offers: {
+          '@type': 'Offer',
+          price: '0',
+          priceCurrency: 'USD',
+        },
+      };
+
+const howToSchema = howToSteps
+  ? {
+      '@context': 'https://schema.org',
+      '@type': 'HowTo',
+      name: h1,
+      description,
+      step: howToSteps.map((s, idx) => ({
+        '@type': 'HowToStep',
+        position: idx + 1,
+        name: s.name,
+        text: s.text,
+      })),
+    }
+  : null;
+---
+
+<!DOCTYPE html>
+<html lang="en" data-locale="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  <meta name="theme-color" content="#f4f6fa" />
+  <link rel="canonical" href={pageCanonical} />
+
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+
+  <meta property="og:site_name" content="KeyLaunch" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:type" content={articleType === 'TechArticle' ? 'article' : 'website'} />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  <meta property="og:url" content={pageCanonical} />
+  <meta property="og:image" content={ogImageUrl} />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content={h1} />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content={title} />
+  <meta name="twitter:description" content={description} />
+  <meta name="twitter:image" content={ogImageUrl} />
+
+  <script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />
+  <script type="application/ld+json" set:html={JSON.stringify(pageSchema)} />
+  <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+  {howToSchema && <script type="application/ld+json" set:html={JSON.stringify(howToSchema)} />}
+</head>
+<body>
+  <a class="skip-link" href="#article-main">Skip to content</a>
+
+  <header class="nav">
+    <div class="nav-inner shell">
+      <a class="brand" href="/en/" aria-label="KeyLaunch Home">
+        <img src="/assets/keylaunch-icon.webp" class="brand-logo-img" alt="KeyLaunch Logo" width="28" height="28" />
+        <div class="brand-text">
+          <span>KeyLaunch</span>
+          <span class="brand-version">v{APP_VERSION}</span>
+        </div>
+      </a>
+      <nav class="nav-links" aria-label="Main Navigation">
+        <a href="/en/">Mac App Launcher</a>
+        <a href="/en/alternatives/raycast/">vs Raycast</a>
+        <a href="/en/alternatives/cmd-tab/">vs Cmd+Tab</a>
+        <a href="/en/window-switcher/">Window Switcher</a>
+        <a href="/en/blog/open-app-with-keyboard-shortcut-mac/">Shortcut Guide</a>
+      </nav>
+      <div class="nav-actions">
+        <button type="button" class="nav-brew-btn" data-copy="brew install --cask LanrenwenStudio/apps/key-launch" aria-label="Copy Homebrew install command">
+          <span class="nav-brew-emoji">🍺</span>
+          <span>Homebrew</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="article-main" class="seo-main shell">
+    <nav class="seo-breadcrumb" aria-label="Breadcrumb">
+      {breadcrumbs.map((crumb, idx) => (
+        <>
+          {idx > 0 && <span class="seo-breadcrumb-sep" aria-hidden="true">/</span>}
+          {idx < breadcrumbs.length - 1 ? (
+            <a href={crumb.path}>{crumb.name}</a>
+          ) : (
+            <span aria-current="page">{crumb.name}</span>
+          )}
+        </>
+      ))}
+    </nav>
+
+    <article class="seo-article">
+      <header class="seo-hero">
+        <span class="section-eyebrow">{eyebrow}</span>
+        <h1 class="seo-h1">{h1}</h1>
+        <p class="seo-subtitle">{subtitle}</p>
+        <p class="seo-intro">{intro}</p>
+
+        <div class="seo-quick-grid">
+          {quickPoints.map((pt) => (
+            <div class="seo-quick-card">
+              <div class="seo-quick-val">{pt.value}</div>
+              <div class="seo-quick-label">{pt.label}</div>
+            </div>
+          ))}
+        </div>
+
+        <div class="seo-cta-bar">
+          <button type="button" class="seo-btn-primary" data-copy="brew install --cask LanrenwenStudio/apps/key-launch">
+            <span>🍺 Copy Homebrew Command</span>
+          </button>
+          <a class="seo-btn-secondary" href={DMG_URL} download>
+            Download DMG (v{APP_VERSION})
+          </a>
+          <a class="seo-btn-ghost" href="/en/#demo">
+            Try Interactive Demo →
+          </a>
+        </div>
+      </header>
+
+      {comparison && (
+        <section class="seo-section">
+          <h2>{comparison.heading}</h2>
+          <p class="seo-section-lede">{comparison.lede}</p>
+          <div class="seo-table-wrap">
+            <table class="seo-table">
+              <thead>
+                <tr>
+                  <th>Workflow Factor</th>
+                  <th class="seo-col-highlight">KeyLaunch</th>
+                  <th>{comparison.otherLabel}</th>
+                </tr>
+              </thead>
+              <tbody>
+                {comparison.rows.map((row) => (
+                  <tr>
+                    <td><strong>{row.feature}</strong></td>
+                    <td class="seo-col-highlight">{row.keylaunch}</td>
+                    <td>{row.other}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
+      )}
+
+      {sections.map((sec) => (
+        <section class="seo-section">
+          <h2>{sec.heading}</h2>
+          {sec.paragraphs.map((p) => (
+            <p class="seo-p">{p}</p>
+          ))}
+          {sec.bullets && sec.bullets.length > 0 && (
+            <ul class="seo-list">
+              {sec.bullets.map((b) => (
+                <li>{b}</li>
+              ))}
+            </ul>
+          )}
+          {sec.callout && (
+            <div class="seo-callout">
+              <h3>{sec.callout.title}</h3>
+              <p>{sec.callout.body}</p>
+            </div>
+          )}
+        </section>
+      ))}
+
+      <section class="seo-section">
+        <h2>Frequently Asked Questions</h2>
+        <div class="faq-list seo-faq-list">
+          {faqs.map((item, idx) => (
+            <details class="faq-item" open={idx === 0}>
+              <summary class="faq-summary">
+                <span class="faq-q">{item.q}</span>
+                <span class="faq-arrow" aria-hidden="true">▼</span>
+              </summary>
+              <div class="faq-answer">
+                <p>{item.a}</p>
+              </div>
+            </details>
+          ))}
+        </div>
+      </section>
+
+      <section class="seo-cta-panel">
+        <h2>{ctaHeading}</h2>
+        <p>{ctaBody}</p>
+        <div class="seo-terminal-inline">
+          <code>brew install --cask LanrenwenStudio/apps/key-launch</code>
+          <button type="button" class="terminal-copy-btn" data-copy="brew install --cask LanrenwenStudio/apps/key-launch">Copy</button>
+        </div>
+        <div class="seo-cta-links">
+          <a href={DMG_URL} download class="seo-btn-primary">Download DMG (v{APP_VERSION})</a>
+          <a href={APP_STORE_URL} target="_blank" rel="noopener noreferrer" class="seo-btn-secondary">Mac App Store</a>
+          <a href="/en/" class="seo-btn-ghost">Explore KeyLaunch Homepage →</a>
+        </div>
+      </section>
+
+      {relatedLinks.length > 0 && (
+        <section class="seo-related">
+          <h2>More KeyLaunch Guides &amp; Comparisons</h2>
+          <div class="seo-related-grid">
+            {relatedLinks.map((item) => (
+              <a class="seo-related-card" href={item.path}>
+                <span class="seo-related-tag">{item.tag}</span>
+                <h3>{item.label}</h3>
+                <p>{item.blurb}</p>
+              </a>
+            ))}
+          </div>
+        </section>
+      )}
+    </article>
+  </main>
+
+  <footer class="footer shell">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <img src="/assets/keylaunch-icon.webp" class="footer-brand-icon" alt="KeyLaunch Logo" width="24" height="24" />
+        <span>KeyLaunch</span>
+        <span class="footer-version">v{APP_VERSION}</span>
+      </div>
+      <div class="footer-links">
+        <a href="/en/">Homepage</a>
+        <a href="/en/alternatives/raycast/">Raycast Alternative</a>
+        <a href="/en/alternatives/alfred/">Alfred Alternative</a>
+        <a href="/en/alternatives/cmd-tab/">Cmd+Tab Alternative</a>
+        <a href="/en/alternatives/spotlight/">Spotlight Alternative</a>
+        <a href="/en/window-switcher/">Window Switcher</a>
+        <a href="/en/blog/open-app-with-keyboard-shortcut-mac/">Shortcut Tutorial</a>
+        <a href="/privacy/">Privacy Policy</a>
+        <a href={RELEASES_URL} target="_blank" rel="noopener noreferrer">Releases</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Lanrenwen Studio. All rights reserved.</span>
+      <span>100% local &amp; offline · Native Swift for macOS 13+</span>
+    </div>
+  </footer>
+
+  <div class="toast" id="globalToast" aria-live="polite"><span></span></div>
+
+  <script>
+    let toastTimer = null;
+    function showToast(msg) {
+      const toast = document.querySelector("#globalToast");
+      if (!toast) return;
+      if (toastTimer) clearTimeout(toastTimer);
+      toast.querySelector("span").textContent = msg;
+      toast.classList.add("show");
+      toastTimer = setTimeout(() => toast.classList.remove("show"), 3800);
+    }
+
+    document.querySelectorAll("[data-copy]").forEach((btn) => {
+      btn.addEventListener("click", async () => {
+        const text = btn.getAttribute("data-copy");
+        if (!text) return;
+        try {
+          await navigator.clipboard.writeText(text);
+          showToast(`Copied to clipboard: ${text}`);
+        } catch {
+          showToast("Command ready — press ⌘+C to copy");
+        }
+      });
+    });
+  </script>
+</body>
+</html>

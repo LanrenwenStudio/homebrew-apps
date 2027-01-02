@@ -20,8 +20,15 @@ KeyLaunch turns common apps into a keyboard-first workflow. Press a modifier key
 
 ## Official links
 
-- [KeyLaunch website](https://keylaunch.lanrenwen.com/)
-- [Privacy](https://keylaunch.lanrenwen.com/privacy)
+- [KeyLaunch website (简体中文)](https://keylaunch.lanrenwen.com/)
+- [KeyLaunch website (English – Mac App Launcher)](https://keylaunch.lanrenwen.com/en/)
+- [Raycast Alternative](https://keylaunch.lanrenwen.com/en/alternatives/raycast/)
+- [Alfred Alternative](https://keylaunch.lanrenwen.com/en/alternatives/alfred/)
+- [Cmd+Tab Alternative](https://keylaunch.lanrenwen.com/en/alternatives/cmd-tab/)
+- [Spotlight Alternative for Mac](https://keylaunch.lanrenwen.com/en/alternatives/spotlight/)
+- [Mac Window Switcher](https://keylaunch.lanrenwen.com/en/window-switcher/)
+- [How to Open an App With a Keyboard Shortcut on Mac](https://keylaunch.lanrenwen.com/en/blog/open-app-with-keyboard-shortcut-mac/)
+- [Privacy](https://keylaunch.lanrenwen.com/privacy/)
 - [Mac App Store](https://apps.apple.com/app/id6759540480)
 - [Homebrew Apps repository and releases](https://github.com/LanrenwenStudio/homebrew-apps)
 - Homebrew command: `brew install --cask LanrenwenStudio/apps/key-launch`

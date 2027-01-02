@@ -1,14 +1,105 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://keylaunch.lanrenwen.com/</loc>
-    <lastmod>2026-08-17</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://keylaunch.lanrenwen.com/" />
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://keylaunch.lanrenwen.com/zh-hant/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://keylaunch.lanrenwen.com/en/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://keylaunch.lanrenwen.com/ja/" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://keylaunch.lanrenwen.com/ko/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://keylaunch.lanrenwen.com/" />
   </url>
   <url>
-    <loc>https://keylaunch.lanrenwen.com/privacy</loc>
-    <lastmod>2026-08-17</lastmod>
+    <loc>https://keylaunch.lanrenwen.com/en/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://keylaunch.lanrenwen.com/" />
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://keylaunch.lanrenwen.com/zh-hant/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://keylaunch.lanrenwen.com/en/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://keylaunch.lanrenwen.com/ja/" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://keylaunch.lanrenwen.com/ko/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://keylaunch.lanrenwen.com/" />
+  </url>
+  <url>
+    <loc>https://keylaunch.lanrenwen.com/zh-hant/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://keylaunch.lanrenwen.com/" />
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://keylaunch.lanrenwen.com/zh-hant/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://keylaunch.lanrenwen.com/en/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://keylaunch.lanrenwen.com/ja/" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://keylaunch.lanrenwen.com/ko/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://keylaunch.lanrenwen.com/" />
+  </url>
+  <url>
+    <loc>https://keylaunch.lanrenwen.com/ja/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://keylaunch.lanrenwen.com/" />
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://keylaunch.lanrenwen.com/zh-hant/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://keylaunch.lanrenwen.com/en/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://keylaunch.lanrenwen.com/ja/" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://keylaunch.lanrenwen.com/ko/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://keylaunch.lanrenwen.com/" />
+  </url>
+  <url>
+    <loc>https://keylaunch.lanrenwen.com/ko/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://keylaunch.lanrenwen.com/" />
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://keylaunch.lanrenwen.com/zh-hant/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://keylaunch.lanrenwen.com/en/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://keylaunch.lanrenwen.com/ja/" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://keylaunch.lanrenwen.com/ko/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://keylaunch.lanrenwen.com/" />
+  </url>
+  <url>
+    <loc>https://keylaunch.lanrenwen.com/en/alternatives/raycast/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://keylaunch.lanrenwen.com/en/alternatives/alfred/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://keylaunch.lanrenwen.com/en/alternatives/cmd-tab/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://keylaunch.lanrenwen.com/en/alternatives/spotlight/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://keylaunch.lanrenwen.com/en/window-switcher/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://keylaunch.lanrenwen.com/en/blog/open-app-with-keyboard-shortcut-mac/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://keylaunch.lanrenwen.com/privacy/</loc>
+    <lastmod>2027-01-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>

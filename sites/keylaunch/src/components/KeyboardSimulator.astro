@@ -1,5 +1,13 @@
 ---
 import { defaultAppMap, keyboardLayout, appIcons } from '../data/keyboard.js';
+import { translations } from '../data/translations.js';
+
+interface Props {
+  locale?: string;
+}
+
+const { locale = 'zh-Hans' } = Astro.props;
+const t = translations[locale] || translations['zh-Hans'];
 
 function renderKey(char: string) {
   const isMapped = !!defaultAppMap[char];
@@ -24,12 +32,12 @@ function renderKey(char: string) {
     </div>
     <div class="window-title-center">
       <img src="/assets/keylaunch-icon.webp" class="window-title-app-icon" alt="KeyLaunch" width="18" height="18" />
-      <span class="window-title-text" data-i18n="simulator.windowTitle">键启</span>
+      <span class="window-title-text">{t['simulator.windowTitle']}</span>
     </div>
     <div class="window-title-right">
-      <button type="button" class="window-setting-btn" id="windowSettingBtn" aria-label="设置">
-        <svg class="setting-gear-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
-        <span data-i18n="simulator.settings">设置</span>
+      <button type="button" class="window-setting-btn" id="windowSettingBtn" aria-label={t['simulator.settings']}>
+        <svg class="setting-gear-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+        <span>{t['simulator.settings']}</span>
       </button>
     </div>
   </div>
@@ -139,10 +147,10 @@ function renderKey(char: string) {
 
     <!-- Sub-keyboard bar: Version & Adjust button -->
     <div class="well-bottom-bar">
-      <span class="well-version-tag" data-i18n="well.version">ⓘ 版本 1.4.0 (46)</span>
-      <button type="button" class="well-adjust-btn" id="adjustModeBtn" aria-label="调整模式">
+      <span class="well-version-tag" id="wellVersionInfo">{t['well.version']}</span>
+      <button type="button" class="well-adjust-btn" id="adjustModeBtn" aria-label={t['well.adjust']}>
         <span id="adjustBtnIcon">↻</span>
-        <span id="adjustBtnText" data-i18n="well.adjust">调整</span>
+        <span id="adjustBtnText">{t['well.adjust']}</span>
       </button>
     </div>
   </div>
@@ -151,17 +159,17 @@ function renderKey(char: string) {
     <div class="control-card-top">
       <!-- Left: Modifier Filter -->
       <div class="control-col-modifiers">
-        <div class="control-col-title" data-i18n="simulator.modifierFilter">修饰键过滤</div>
+        <div class="control-col-title">{t['simulator.modifierFilter']}</div>
         <div class="modifier-pills-row">
-          <button type="button" class="mod-app-btn mod-btn-opt active" data-mod="Option" aria-label="Option 过滤">
+          <button type="button" class="mod-app-btn mod-btn-opt active" data-mod="Option" aria-label="Option">
             <span class="mod-symbol">⌥</span>
             <span class="mod-text">Opt</span>
           </button>
-          <button type="button" class="mod-app-btn mod-btn-cmd" data-mod="Command" aria-label="Command 过滤">
+          <button type="button" class="mod-app-btn mod-btn-cmd" data-mod="Command" aria-label="Command">
             <span class="mod-symbol">⌘</span>
             <span class="mod-text">Cmd</span>
           </button>
-          <button type="button" class="mod-app-btn mod-btn-ctrl" data-mod="Control" aria-label="Control 过滤">
+          <button type="button" class="mod-app-btn mod-btn-ctrl" data-mod="Control" aria-label="Control">
             <span class="mod-symbol">⌃</span>
             <span class="mod-text">Ctrl</span>
           </button>
@@ -170,17 +178,17 @@ function renderKey(char: string) {
 
       <!-- Right: Key Preferences -->
       <div class="control-col-prefs">
-        <div class="control-col-title" data-i18n="simulator.keyPrefs">按键偏好</div>
+        <div class="control-col-title">{t['simulator.keyPrefs']}</div>
         <div class="prefs-col-items">
           <div class="pref-row">
-            <span data-i18n="simulator.useFKeys">使用 F 键</span>
-            <button type="button" class="mac-switch-toggle" id="toggleFKeys" role="switch" aria-checked="false" aria-label="启用 F 功能键">
+            <span>{t['simulator.useFKeys']}</span>
+            <button type="button" class="mac-switch-toggle" id="toggleFKeys" role="switch" aria-checked="false" aria-label={t['simulator.useFKeys']}>
               <span class="switch-handle"></span>
             </button>
           </div>
           <div class="pref-row">
-            <span data-i18n="simulator.useNumKeys">使用数字键</span>
-            <button type="button" class="mac-switch-toggle" id="toggleNumKeys" role="switch" aria-checked="false" aria-label="启用数字键">
+            <span>{t['simulator.useNumKeys']}</span>
+            <button type="button" class="mac-switch-toggle" id="toggleNumKeys" role="switch" aria-checked="false" aria-label={t['simulator.useNumKeys']}>
               <span class="switch-handle"></span>
             </button>
           </div>
@@ -189,28 +197,28 @@ function renderKey(char: string) {
     </div>
 
     <!-- Bottom Actions Toolbar / Stats Entry -->
-    <div class="control-card-stats-row" id="bottomStatsBtn" role="button" tabindex="0" aria-label="查看按键使用统计">
+    <div class="control-card-stats-row" id="bottomStatsBtn" role="button" tabindex="0" aria-label={t['stats.modal.title']}>
       <div class="stats-row-left">
-        <svg class="stats-chart-icon" width="16" height="16" viewBox="0 0 16 16" fill="none">
+        <svg class="stats-chart-icon" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
           <rect x="1" y="8" width="3" height="7" rx="1" fill="#007AFF" />
           <rect x="6" y="3" width="3" height="12" rx="1" fill="#007AFF" />
           <rect x="11" y="6" width="3" height="9" rx="1" fill="#007AFF" />
         </svg>
-        <span class="stats-row-text" id="simStatsSummaryText" data-i18n="stats.modal.summary">近七日 3 个快捷键有使用记录，最高 37 次</span>
+        <span class="stats-row-text" id="simStatsSummaryText">{t['stats.modal.summary']}</span>
       </div>
       <div class="stats-row-right">
-        <span class="stats-view-link" data-i18n="stats.modal.viewLink">查看</span>
+        <span class="stats-view-link">{t['stats.modal.viewLink']}</span>
         <span class="stats-chevron">›</span>
       </div>
     </div>
   </div>
 </div>
 <!-- Fake App Window Modal (Simulates Ping-Pong launch) -->
-<div class="fake-app-modal-overlay" id="fakeAppModal" role="dialog" aria-modal="true" aria-label="应用模拟唤出窗口">
+<div class="fake-app-modal-overlay" id="fakeAppModal" role="dialog" aria-modal="true" aria-label={t['simulator.badge']}>
   <div class="fake-app-modal-container">
     <div class="fake-modal-top-pill">
-      <span class="fake-pingpong-tip">⚡ Press the same shortcut key again to trigger Smart Ping-Pong</span>
-      <span class="fake-close-hint">Esc / Click outside to close</span>
+      <span class="fake-pingpong-tip">{t['fakeModal.tip']}</span>
+      <span class="fake-close-hint">{t['fakeModal.closeHint']}</span>
     </div>
     <div class="fake-mac-window">
       <div class="fake-window-titlebar">
@@ -221,7 +229,7 @@ function renderKey(char: string) {
         </div>
         <div class="fake-title-center">
           <span class="fake-title-icon" id="fakeTitleIcon"></span>
-          <span id="fakeWindowAppName">Finder 访达</span>
+          <span id="fakeWindowAppName">Finder</span>
         </div>
         <div style="width: 52px;"></div>
       </div>
@@ -233,14 +241,14 @@ function renderKey(char: string) {
 </div>
 
 <!-- Stats Modal (7-Day Heatmap Spectrum & Chiclet Keyboard) -->
-<div class="stats-modal-overlay" id="statsModal" role="dialog" aria-modal="true" aria-label="使用统计">
+<div class="stats-modal-overlay" id="statsModal" role="dialog" aria-modal="true" aria-label={t['stats.modal.title']}>
   <div class="stats-modal-container">
     <div class="stats-modal-header">
       <div class="stats-modal-title-group">
-        <h3 class="stats-modal-title" data-i18n="stats.modal.title">使用统计</h3>
-        <span class="stats-total-pill"><span data-i18n="stats.modal.totalLabel">总启动</span> <strong id="statsTotalCount">54</strong></span>
+        <h3 class="stats-modal-title">{t['stats.modal.title']}</h3>
+        <span class="stats-total-pill"><span>{t['stats.modal.totalLabel']}</span> <strong id="statsTotalCount">54</strong></span>
       </div>
-      <button type="button" class="stats-modal-close-btn" id="closeStatsModalBtn" aria-label="关闭统计窗口">✕</button>
+      <button type="button" class="stats-modal-close-btn" id="closeStatsModalBtn" aria-label={t['assign.btn.cancel']}>✕</button>
     </div>
 
     <!-- Heatmap Spectrum Bar -->
@@ -341,27 +349,27 @@ function renderKey(char: string) {
 
     <!-- Modal Footer -->
     <div class="stats-modal-footer">
-      <span class="stats-footer-summary" id="statsSummaryText">近七日 3 个快捷键有使用记录，最高 37 次</span>
+      <span class="stats-footer-summary" id="statsSummaryText">{t['stats.modal.summary']}</span>
       <button type="button" class="stats-clear-btn" id="statsClearBtn">
         <span class="stats-eraser-icon">🧼</span>
-        <span data-i18n="stats.modal.clear">清空使用记录</span>
+        <span>{t['stats.modal.clear']}</span>
       </button>
     </div>
   </div>
 </div>
 <!-- Assign App Sheet (1:1 macOS Native Sheet) -->
-<div class="assign-modal-overlay" id="assignAppModal" role="dialog" aria-modal="true" aria-label="为按键绑定应用">
+<div class="assign-modal-overlay" id="assignAppModal" role="dialog" aria-modal="true" aria-label={t['assign.modal.btn']}>
   <div class="assign-sheet-window">
     <!-- Scrollable content area -->
     <div class="assign-sheet-content" id="assignSheetContent">
-      <!-- Section 1: 按键 [KEY] 推荐 -->
-      <div class="assign-group-label" id="assignRecommendedLabel">按键 T 推荐</div>
+      <!-- Section 1: Recommended -->
+      <div class="assign-group-label" id="assignRecommendedLabel">{t['assign.section.recommended'].replace('{key}', 'T')}</div>
       <div class="assign-app-rows" id="assignRecommendedList">
         <!-- Rendered by JS -->
       </div>
 
-      <!-- Section 2: 所有应用 -->
-      <div class="assign-group-label" id="assignAllLabel" data-i18n="assign.section.all">所有应用</div>
+      <!-- Section 2: All Applications -->
+      <div class="assign-group-label" id="assignAllLabel">{t['assign.section.all']}</div>
       <div class="assign-app-rows" id="assignAllList">
         <!-- Rendered by JS -->
       </div>
@@ -371,11 +379,11 @@ function renderKey(char: string) {
     <div class="assign-sheet-bottom-bar">
       <button type="button" class="assign-select-file-btn" id="assignSelectFileBtn">
         <span class="btn-plus-icon">⊞</span>
-        <span data-i18n="assign.btn.selectApp">选择 .app...</span>
+        <span>{t['assign.btn.selectApp']}</span>
       </button>
       <div class="assign-bar-right">
-        <button type="button" class="assign-bar-btn btn-cancel" id="cancelAssignModalBtn" data-i18n="assign.btn.cancel">取消</button>
-        <button type="button" class="assign-bar-btn btn-save" id="saveAssignModalBtn" data-i18n="assign.btn.save">保存</button>
+        <button type="button" class="assign-bar-btn btn-cancel" id="cancelAssignModalBtn">{t['assign.btn.cancel']}</button>
+        <button type="button" class="assign-bar-btn btn-save" id="saveAssignModalBtn">{t['assign.btn.save']}</button>
       </div>
     </div>
   </div>

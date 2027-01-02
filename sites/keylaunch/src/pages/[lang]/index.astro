@@ -1,0 +1,15 @@
+---
+import LandingPage from '../../components/LandingPage.astro';
+import { LOCALES } from '../../data/site.js';
+
+export function getStaticPaths() {
+  return LOCALES.filter((item) => item.slug).map((item) => ({
+    params: { lang: item.slug },
+    props: { locale: item.code },
+  }));
+}
+
+const { locale } = Astro.props;
+---
+
+<LandingPage locale={locale} />

@@ -1,13 +1,20 @@
 ---
+import { canonicalUrl } from '../data/site.js';
+
+const pageCanonical = canonicalUrl('/privacy/');
 ---
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#E6E8EE">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#E6E8EE" />
   <title>KeyLaunch Privacy Policy</title>
-  <link rel="icon" href="assets/keylaunch-icon.webp">
+  <meta name="description" content="KeyLaunch Privacy Policy: 100% local macOS keyboard app launcher with zero data collection, zero analytics, and zero network uploads." />
+  <link rel="canonical" href={pageCanonical} />
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
   <style>
     @font-face {
       font-family: Outfit;
@@ -52,7 +59,7 @@
 </head>
 <body>
   <main>
-    <p class="mark"><img src="assets/keylaunch-icon.webp" alt="KeyLaunch Icon" width="28" height="28">KeyLaunch</p>
+    <p class="mark"><img src="/assets/keylaunch-icon.webp" alt="KeyLaunch Icon" width="28" height="28" />KeyLaunch</p>
     <h1>Privacy Policy</h1>
     <p>Effective date: February 23, 2026</p>
     <p>KeyLaunch does not collect personal information from users.</p>
@@ -64,7 +71,7 @@
     <p>We do not sell, share, or disclose user data to third parties.</p>
     <h2>Contact</h2>
     <p>For privacy questions, email <a href="mailto:support@lanrenwen.com">support@lanrenwen.com</a>.</p>
-    <p><a href="./">Back to KeyLaunch</a></p>
+    <p><a href="/">Back to KeyLaunch</a> · <a href="/en/">English Homepage</a></p>
   </main>
 </body>
 </html>
